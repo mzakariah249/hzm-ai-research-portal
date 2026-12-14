@@ -1,0 +1,27 @@
+{
+  "name": "hzm-ai-research-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hyelakumi Z. Musa AI Research Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mime-types": "^2.1.35",
+    "multer": "^2.0.2",
+    "openai": "^5.12.2",
+    "connect-pg-simple": "^10.0.0",
+    "pg": "^8.16.3"
+  }
+}

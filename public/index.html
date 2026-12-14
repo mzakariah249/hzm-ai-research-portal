@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hyelakumi Z. Musa AI Research Portal — research, image understanding, image creation and voice questions.">
+  <title>Hyelakumi Z. Musa | AI Research Portal</title>
+  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="monogram">HZM</span><span><strong>Hyelakumi Z. Musa</strong><small>AI RESEARCH PORTAL</small></span></a><div class="top-note">A dedicated interface for posing research questions to an AI agent and reviewing structured findings.</div><button id="logoutBtn" class="button ghost small hidden">Sign out</button></header>
+  <main class="shell">
+    <section id="authView" class="auth-layout">
+      <div class="intro"><p class="eyebrow">WELCOME TO THE RESEARCH PORTAL</p><h1>Research further.<br><em>Understand more.</em></h1><p>Ask questions, explore images, generate visual ideas and listen to research answers — all in one place.</p><div class="feature-list"><span>✦ Detailed AI research</span><span>▧ Image analysis and creation</span><span>◖ Voice questions and spoken answers</span></div></div>
+      <div class="panel auth-panel"><div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+        <form id="authForm"><h2 id="authTitle">Welcome back</h2><p id="authHint" class="muted">Sign in to continue to your research console.</p><label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" minlength="10" autocomplete="current-password" required placeholder="At least 10 characters"></label><button class="button primary full" id="authSubmit">Sign in</button><p class="fine-print">Your account and subscription are managed securely. Never share your password or card details with anyone.</p><p id="authMessage" class="message" aria-live="polite"></p></form>
+      </div>
+    </section>
+
+    <section id="accessView" class="hidden">
+      <div class="section-heading"><p class="eyebrow">MEMBERSHIP</p><h1>Choose how you want to access the portal.</h1><p class="muted">Subscribe with a secure card checkout, or redeem an invitation during the launch offer.</p></div>
+      <div id="inviteCard" class="panel invite-panel hidden"><div><span class="pill">LAUNCH INVITATION</span><h2>Were you invited?</h2><p class="muted">Enter your invitation code to activate 90 days of complimentary access.</p></div><form id="inviteForm" class="invite-form"><input id="inviteCode" autocomplete="off" placeholder="Enter invitation code" aria-label="Invitation code" required><button class="button primary">Redeem code</button></form><p id="inviteMessage" class="message" aria-live="polite"></p></div>
+      <div class="plans"><article class="panel plan"><p class="eyebrow">MONTHLY</p><h2><span>$1</span><small> / month</small></h2><p class="muted">Flexible monthly access.</p><ul><li>Research assistant</li><li>Image upload and analysis</li><li>AI image generation and editing</li><li>Voice questions and spoken answers</li></ul><button class="button primary full pay-button" data-plan="monthly">Choose monthly</button></article><article class="panel plan featured"><span class="pill">BEST VALUE</span><p class="eyebrow">ANNUAL</p><h2><span>$10</span><small> / year</small></h2><p class="muted">Save compared with monthly billing.</p><ul><li>Everything in monthly</li><li>One annual payment</li><li>Continuous access for a year</li></ul><button class="button primary full pay-button" data-plan="annual">Choose annual</button></article></div>
+      <p class="fine-print center">Secure card payments are processed by Paystack. Your card is charged automatically each billing period until you cancel. You can cancel future renewals; access remains available until the paid period ends. USD payout eligibility must be confirmed with your payment provider.</p>
+    </section>
+
+    <section id="consoleView" class="hidden">
+      <div class="section-heading console-intro"><p class="eyebrow">RESEARCH CONSOLE</p><h1>Ask a question. <em>Receive a brief.</em></h1><p>The AI agent will assemble a direct answer, supporting context and open questions for further investigation.</p><div id="accessStatus" class="access-status"></div><div class="subscription-controls"><span id="subscriptionStatus" class="muted tiny"></span><button id="cancelSubscriptionBtn" class="button ghost small hidden" type="button">Cancel auto-renewal</button></div></div>
+      <div class="workspace-grid">
+        <section class="panel query-panel"><div class="panel-head"><div><p class="eyebrow">RESEARCH QUERY</p><h2>What would you like to investigate?</h2></div><span class="counter" id="charCount">0 / 40000</span></div>
+          <textarea id="question" maxlength="40000" placeholder="For example: What does the latest research say about spaced repetition and long-term retention?"></textarea>
+          <div class="suggestions"><button class="suggestion" data-prompt="Summarize the leading hypotheses for the Fermi paradox and evaluate the strongest evidence for each.">Summarize the leading hypotheses for the Fermi...</button><button class="suggestion" data-prompt="How is retrieval-augmented generation changing scientific research, and what are its limitations?">How is retrieval-augmented generation changing...</button></div>
+          <div class="upload-row"><label class="file-button">＋ Attach image<input id="questionImage" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><span id="imageName" class="muted tiny">No image attached</span><button id="recordBtn" class="file-button" type="button">◉ Ask by voice</button></div>
+          <button id="askBtn" class="button primary launch">Launch AI Agent <span>✦</span></button><p id="queryMessage" class="message" aria-live="polite"></p>
+        </section>
+        <section class="panel findings-panel"><div class="panel-head"><div><p class="eyebrow">FINDINGS</p><h2>Research brief</h2></div><span class="status-dot">● READY</span></div><div id="findings" class="findings-placeholder"><div class="book-icon">▤</div><h3>Your research brief will appear here</h3><p>Submit a question to receive a structured answer with supporting context and further questions.</p></div><div id="answerTools" class="answer-tools hidden"><button id="readAnswer" class="file-button">🔊 Read answer aloud</button><button id="stopAudio" class="file-button">Stop audio</button><button id="copyAnswer" class="file-button">Copy answer</button></div></section>
+      </div>
+      <section class="panel image-studio"><div class="panel-head"><div><p class="eyebrow">IMAGE STUDIO</p><h2>Create or transform an image</h2></div></div><div class="studio-grid"><form id="generateForm"><h3>Generate from a description</h3><textarea id="imagePrompt" maxlength="4000" placeholder="Describe the image you want to create..."></textarea><button class="button secondary full">Generate image</button></form><form id="editForm"><h3>Edit your own picture</h3><label class="file-button upload-large">＋ Choose your picture<input id="editImage" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><span id="editImageName" class="muted tiny">No picture selected</span><textarea id="editPrompt" maxlength="4000" placeholder="Describe how you want the picture changed..."></textarea><button class="button secondary full">Transform picture</button></form></div><p id="imageMessage" class="message" aria-live="polite"></p><div id="generatedImage" class="generated-image hidden"></div></section>
+    </section>
+  </main>
+  <footer><p>© 2026 Hyelakumi Z. Musa · AI Research Portal</p><p>Verify AI-generated findings against primary sources. AI responses may contain errors or omissions.</p></footer>
+  <div id="busy" class="busy hidden"><div class="spinner"></div><span id="busyText">Working…</span></div>
+</body></html>
